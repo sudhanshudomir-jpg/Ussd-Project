@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+    <Properties>
+        <Property name="LOG_PATTERN">%d{MM-dd@HH:mm:ss,SSSS} [%t] %5p %c{1}:%L - %m%n</Property>
+    </Properties>
+
+    <Appenders>
+        <RollingFile name="LogToRollingFile"
+            fileName="/home/jahnwee/logs/HttpInterface/MANAGER.log"
+            filePattern="/home/jahnwee/logs/HttpInterface/MANAGER.log.%i">
+            
+            <PatternLayout pattern="${LOG_PATTERN}" />
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100 MB" />
+            </Policies>
+            <DefaultRolloverStrategy max="200"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="LogToRollingFile"/>
+        </Root>
+    </Loggers>
+</Configuration>
